@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Mobilde doğru ölçek + zoom kapalı (kendi pinch'imizi kullanacağız) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#16213e" />
+  <title>Bizim r/place 🎨</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🎨 Bizim r/place</h1>
+    <div id="status">Bağlanıyor...</div>
+  </header>
+
+  <main>
+    <!-- SOL: Tuval alanı -->
+    <section id="canvas-area">
+      <div id="canvas-wrapper">
+        <canvas id="canvas" width="64" height="64"></canvas>
+      </div>
+
+      <!-- Renk paleti -->
+      <div id="palette"></div>
+
+      <!-- Zoom kontrolleri -->
+      <div id="controls">
+        <button id="zoom-in">➕</button>
+        <button id="zoom-out">➖</button>
+        <button id="reset-view">🔄</button>
+        <span id="coords">x: -, y: -</span>
+      </div>
+    </section>
+
+    <!-- SAĞ: Chat alanı -->
+    <aside id="chat-area">
+      <h2>💬 Sohbet</h2>
+      <div id="messages"></div>
+      <form id="chat-form">
+        <input id="nickname" type="text" placeholder="Adın" maxlength="15" required />
+        <input id="chat-input" type="text" placeholder="Mesaj yaz..." maxlength="200" required />
+        <button type="submit">Gönder</button>
+      </form>
+    </aside>
+  </main>
+
+  <!-- Mobilde sohbeti aç/kapa butonu -->
+  <button id="chat-toggle" aria-label="Sohbeti aç">💬 Sohbet</button>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
