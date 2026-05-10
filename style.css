@@ -1,13 +1,12 @@
 /* ============================================================
    Bizim r/place - Stil dosyası
-   Mobil + PC tam uyumlu
+   Mobil + PC tam uyumlu + Admin paneli
    ============================================================ */
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
   height: 100%;
-  /* Mobil tarayıcının sayfayı kendi kendine zoomlamasını engelle */
   -webkit-text-size-adjust: 100%;
   overscroll-behavior: none;
 }
@@ -18,7 +17,7 @@ body {
   color: #eee;
   display: flex;
   flex-direction: column;
-  overflow: hidden; /* sayfa kaydırılmasın, tuval kayar */
+  overflow: hidden;
 }
 
 header {
@@ -33,6 +32,28 @@ header {
 
 header h1 { font-size: 1.2rem; }
 
+.header-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+#admin-btn {
+  background: #0f3460;
+  color: #eee;
+  border: 1px solid #1a4a7e;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+#admin-btn:hover { background: #1a4a7e; }
+#admin-btn.is-admin {
+  background: #f59e0b;
+  color: #16213e;
+  font-weight: bold;
+}
+
 #status {
   font-size: 0.85rem;
   padding: 4px 12px;
@@ -43,7 +64,6 @@ header h1 { font-size: 1.2rem; }
 #status.online  { background: #22c55e; color: white; }
 #status.offline { background: #ef4444; color: white; }
 
-/* Ana alan */
 main {
   flex: 1;
   display: flex;
@@ -72,8 +92,6 @@ main {
   overflow: hidden;
   position: relative;
   cursor: crosshair;
-  /* ÇOK ÖNEMLİ: tarayıcının kendi dokunma davranışlarını
-     (kaydırma, çift dokun zoom vs.) kapat ki kendimiz yönetelim */
   touch-action: none;
   -webkit-user-select: none;
   user-select: none;
@@ -90,7 +108,6 @@ main {
   background: white;
 }
 
-/* Renk paleti */
 #palette {
   display: flex;
   flex-wrap: wrap;
@@ -116,7 +133,6 @@ main {
   box-shadow: 0 0 10px rgba(255,255,255,0.5);
 }
 
-/* Kontroller */
 #controls {
   display: flex;
   gap: 6px;
@@ -134,7 +150,7 @@ main {
   border-radius: 6px;
   cursor: pointer;
   font-size: 1rem;
-  min-width: 44px;       /* parmakla rahat tıklama */
+  min-width: 44px;
   min-height: 44px;
 }
 #controls button:hover { background: #16498a; }
@@ -147,7 +163,7 @@ main {
   font-size: 0.85rem;
 }
 
-/* Chat (PC) */
+/* Chat */
 #chat-area {
   width: 300px;
   background: #16213e;
@@ -159,6 +175,16 @@ main {
 }
 
 #chat-area h2 { font-size: 1rem; margin-bottom: 8px; }
+
+#chat-closed-banner {
+  background: #ef4444;
+  color: white;
+  padding: 8px;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
 
 #messages {
   flex: 1;
@@ -193,7 +219,7 @@ main {
   border-radius: 4px;
   background: #0f0f1e;
   color: white;
-  font-size: 16px; /* iOS'ta 16px altı input'lar zoom yapıyor, engellemek için */
+  font-size: 16px;
 }
 
 #chat-form button {
@@ -208,8 +234,12 @@ main {
   min-height: 44px;
 }
 #chat-form button:hover { background: #6dd9d1; }
+#chat-form button:disabled {
+  background: #555;
+  color: #999;
+  cursor: not-allowed;
+}
 
-/* Mobilde sohbeti açan yüzen buton */
 #chat-toggle {
   display: none;
   position: fixed;
@@ -227,6 +257,188 @@ main {
   cursor: pointer;
 }
 
+/* ============ MODAL (genel) ============ */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+.modal[hidden] { display: none; }
+
+.modal-content {
+  background: #16213e;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 400px;
+  width: 100%;
+  border: 2px solid #0f3460;
+}
+
+.modal-content h2 { margin-bottom: 12px; }
+.modal-content p { margin-bottom: 12px; font-size: 0.9rem; }
+
+.modal-content input[type="password"],
+.modal-content input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #0f3460;
+  border-radius: 4px;
+  background: #0f0f1e;
+  color: white;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.modal-buttons button,
+.admin-buttons button,
+.inline-form button {
+  background: #4ecdc4;
+  color: #16213e;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  min-height: 40px;
+}
+.modal-buttons button:hover { background: #6dd9d1; }
+.modal-buttons button.cancel,
+.admin-buttons button.cancel {
+  background: #555;
+  color: white;
+}
+
+.error {
+  color: #ef4444;
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+
+/* ============ ADMIN PANELİ ============ */
+.admin-content {
+  max-width: 500px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.admin-header h2 { margin: 0; }
+#admin-close {
+  background: transparent;
+  color: #eee;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.admin-section {
+  background: #0f0f1e;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.admin-section h3 {
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  color: #4ecdc4;
+}
+
+.admin-section .hint {
+  font-size: 0.8rem;
+  color: #888;
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+.admin-section code {
+  background: #1a1a2e;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.85rem;
+}
+
+#stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+#stats strong { color: #f59e0b; }
+
+.admin-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-buttons button.danger {
+  background: #ef4444;
+  color: white;
+}
+.admin-buttons button.danger:hover { background: #dc2626; }
+
+.admin-buttons button.danger-extra {
+  background: #7f1d1d;
+  color: white;
+  border: 2px solid #ef4444;
+}
+.admin-buttons button.danger-extra:hover { background: #991b1b; }
+
+.inline-form {
+  display: flex;
+  gap: 8px;
+}
+.inline-form input { margin-bottom: 0; }
+.inline-form button { background: #ef4444; color: white; }
+
+#admin-messages {
+  max-height: 200px;
+  overflow-y: auto;
+  background: #1a1a2e;
+  border-radius: 4px;
+  padding: 8px;
+}
+
+.admin-msg {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px;
+  border-bottom: 1px solid #0f3460;
+  font-size: 0.85rem;
+  gap: 8px;
+}
+.admin-msg:last-child { border-bottom: none; }
+.admin-msg .text { flex: 1; word-break: break-word; }
+.admin-msg .nick { color: #4ecdc4; font-weight: bold; }
+.admin-msg button {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
 /* ============ MOBİL ============ */
 @media (max-width: 768px) {
   header { padding: 8px 12px; }
@@ -237,12 +449,8 @@ main {
     gap: 8px;
   }
 
-  .color-btn {
-    width: 32px;
-    height: 32px;
-  }
+  .color-btn { width: 32px; height: 32px; }
 
-  /* Mobilde chat ekranın altından açılan panel */
   #chat-area {
     position: fixed;
     bottom: 0;
@@ -256,21 +464,16 @@ main {
     z-index: 99;
     box-shadow: 0 -4px 20px rgba(0,0,0,0.5);
   }
-  #chat-area.open {
-    transform: translateY(0);
-  }
+  #chat-area.open { transform: translateY(0); }
 
-  #chat-toggle {
-    display: block;
-  }
+  #chat-toggle { display: block; }
+
+  .modal-content { padding: 16px; }
+  .admin-content { max-height: 90vh; }
 }
 
-/* Çok küçük telefonlarda paleti daha kompakt yap */
 @media (max-width: 400px) {
-  .color-btn {
-    width: 28px;
-    height: 28px;
-  }
+  .color-btn { width: 28px; height: 28px; }
   #controls button {
     padding: 6px 10px;
     min-width: 40px;

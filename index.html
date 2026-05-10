@@ -2,7 +2,6 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <!-- Mobilde doğru ölçek + zoom kapalı (kendi pinch'imizi kullanacağız) -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#16213e" />
   <title>Bizim r/place 🎨</title>
@@ -11,7 +10,10 @@
 <body>
   <header>
     <h1>🎨 Bizim r/place</h1>
-    <div id="status">Bağlanıyor...</div>
+    <div class="header-right">
+      <button id="admin-btn">Akif</button>
+      <div id="status">Bağlanıyor...</div>
+    </div>
   </header>
 
   <main>
@@ -21,10 +23,8 @@
         <canvas id="canvas" width="64" height="64"></canvas>
       </div>
 
-      <!-- Renk paleti -->
       <div id="palette"></div>
 
-      <!-- Zoom kontrolleri -->
       <div id="controls">
         <button id="zoom-in">➕</button>
         <button id="zoom-out">➖</button>
@@ -36,6 +36,7 @@
     <!-- SAĞ: Chat alanı -->
     <aside id="chat-area">
       <h2>💬 Sohbet</h2>
+      <div id="chat-closed-banner" hidden>🔒 Sohbet şu anda kapalı</div>
       <div id="messages"></div>
       <form id="chat-form">
         <input id="nickname" type="text" placeholder="Adın" maxlength="15" required />
@@ -45,8 +46,84 @@
     </aside>
   </main>
 
-  <!-- Mobilde sohbeti aç/kapa butonu -->
   <button id="chat-toggle" aria-label="Sohbeti aç">💬 Sohbet</button>
+
+  <!-- ============ ADMIN ŞİFRE MODAL ============ -->
+  <div id="admin-modal" class="modal" hidden>
+    <div class="modal-content">
+      <h2>🔐 Admin Girişi</h2>
+      <p>Şifreyi gir:</p>
+      <input id="admin-password" type="password" placeholder="Şifre..." autocomplete="off" />
+      <div class="modal-buttons">
+        <button id="admin-login">Giriş</button>
+        <button id="admin-cancel" class="cancel">İptal</button>
+      </div>
+      <p id="admin-error" class="error" hidden>❌ Yanlış şifre!</p>
+    </div>
+  </div>
+
+  <!-- ============ ADMIN PANELİ ============ -->
+  <div id="admin-panel" class="modal" hidden>
+    <div class="modal-content admin-content">
+      <div class="admin-header">
+        <h2>⚙️ Admin Paneli</h2>
+        <button id="admin-close">✖</button>
+      </div>
+
+      <!-- İstatistikler -->
+      <div class="admin-section">
+        <h3>📊 İstatistikler</h3>
+        <div id="stats">
+          <div>🎨 Boyalı piksel: <strong id="stat-pixels">-</strong></div>
+          <div>💬 Toplam mesaj: <strong id="stat-messages">-</strong></div>
+          <div>👥 Aktif kullanıcılar: <strong id="stat-users">-</strong></div>
+        </div>
+      </div>
+
+      <!-- Hızlı eylemler -->
+      <div class="admin-section">
+        <h3>⚡ Hızlı Eylemler</h3>
+        <div class="admin-buttons">
+          <button id="clear-chat" class="danger">🗑️ Tüm Sohbeti Sil</button>
+          <button id="clear-canvas" class="danger">🎨 Tuvali Temizle</button>
+          <button id="clear-all" class="danger-extra">💥 HER ŞEYİ SİL</button>
+        </div>
+      </div>
+
+      <!-- Chat kontrolü -->
+      <div class="admin-section">
+        <h3>💬 Sohbet Kontrolü</h3>
+        <div class="admin-buttons">
+          <button id="toggle-chat">🔒 Sohbeti Kapat / Aç</button>
+        </div>
+        <p class="hint">Kapatınca kimse mesaj gönderemez (sadece sen göndermeye devam edebilirsin).</p>
+      </div>
+
+      <!-- Kullanıcı banla -->
+      <div class="admin-section">
+        <h3>🚫 Kullanıcı Mesajlarını Sil</h3>
+        <div class="inline-form">
+          <input id="ban-nick" type="text" placeholder="Nickname..." maxlength="15" />
+          <button id="ban-user">Sil</button>
+        </div>
+        <p class="hint">Bu nick'e ait tüm mesajları siler.</p>
+      </div>
+
+      <!-- Mesaj listesi (tek tek silmek için) -->
+      <div class="admin-section">
+        <h3>📜 Son Mesajlar (tek tek sil)</h3>
+        <div id="admin-messages"></div>
+      </div>
+
+      <!-- Şifre değiştir -->
+      <div class="admin-section">
+        <h3>ℹ️ Bilgi</h3>
+        <p class="hint">
+          Şifreyi değiştirmek için <code>admin-config.js</code> dosyasını düzenle ve GitHub'a yeniden yükle.
+        </p>
+      </div>
+    </div>
+  </div>
 
   <script type="module" src="app.js"></script>
 </body>
