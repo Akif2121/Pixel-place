@@ -10,7 +10,7 @@
 
 export const ADMIN_CONFIG = {
   // 👇 BURAYA KENDİ ŞİFRENİZİ YAZIN (örn: "akif1234")
-  password: "akif1234",
+  password: "akfhzn2122",
 
   // 👇 Butonda görünecek isim
   buttonLabel: "Akif"
